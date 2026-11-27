@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Node.js 20+ (developed on 26)
+- Node.js 22.23+ (developed on 26)
 - pnpm 10+
 
 ## Commands
@@ -13,6 +13,17 @@ pnpm dev             # http://localhost:4321
 pnpm check           # Astro + TypeScript diagnostics
 pnpm build           # static output in dist/
 pnpm preview         # serve dist/ locally
+```
+
+## Quality gates
+
+With `pnpm preview` running:
+
+```bash
+pnpm qa:a11y   # axe-core audit, every route, WCAG 2.2 AA + best practices
+pnpm qa:perf   # LCP, CLS and transferred bytes on emulated Slow 4G
+pnpm qa:shots  # screenshots to ./.qa at 1440, 768 and 375 px
+CHROME_PATH=... pnpm qa:lighthouse   # full Lighthouse JSON into ./.qa
 ```
 
 ## Editing content

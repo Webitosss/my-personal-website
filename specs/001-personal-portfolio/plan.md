@@ -8,14 +8,14 @@ Companion to `spec.md`. Decisions and their rationale live in `research.md`.
 |---|---|---|
 | Framework | Astro, static output | 5.x |
 | Styling | Tailwind CSS via `@tailwindcss/vite` | 4.x |
-| Language | TypeScript (strict) | 5.x |
+| Language | TypeScript (strict) | 6.x |
 | Icons | `astro-icon` + Phosphor (`@iconify-json/ph`) | latest |
 | Fonts | `@fontsource/instrument-serif`, `@fontsource-variable/inter`, `@fontsource-variable/jetbrains-mono` | 5.x |
 | Feeds | `@astrojs/rss` | 4.x |
 | Sitemap | `@astrojs/sitemap` with i18n map | 3.x |
 | Hosting | Cloudflare Pages, static files | — |
 
-No client framework is installed. No animation library.
+No client framework is installed. No animation library. Package manager: pnpm 12, Node 22.23+.
 
 ## 2. Architecture
 
@@ -83,9 +83,12 @@ inline enhancement; mobile navigation uses `<details>` so it works with JS disab
 
 ## 8. Verification
 
-- `pnpm check` (Astro + TS diagnostics) and `pnpm build` must pass.
-- Manual matrix: 375 / 768 / 1024 / 1440 px, keyboard-only pass, reduced motion on.
-- Contrast re-checked against the rendered tokens; no colour introduced outside `@theme`.
+Executed 2026-11-27 — results in `verification.md`.
+
+- `pnpm check`: 0 errors; `pnpm build`: 11 pages, 0 client JS.
+- Lighthouse 100 / 100 / 100 / 100; axe-core 0 violations across 11 routes.
+- Slow 4G: LCP 420 ms, CLS 0.0047, 194 KB home transfer, 0 JS.
+- Responsive at 375 / 768 / 1024 / 1440; keyboard and reduced-motion passes done.
 - Deploy preview on Cloudflare Pages before merging to `main`.
 
 ## 9. Delivery phases
