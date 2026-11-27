@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { t } from '@/i18n';
+
+const c = t('en');
+const description =
+  'This page does not exist. Head back to the portfolio. — Esta página no existe. Vuelve al portafolio.';
+---
+
+<BaseLayout
+  lang="en"
+  title={c.meta.notFound.title}
+  description={description}
+  path="/404/"
+  altPath="/404/"
+  noindex
+>
+  <section class="shell flex min-h-[62vh] flex-col justify-center py-20 md:py-28">
+    <p class="eyebrow">404</p>
+    <h1 class="mt-5 font-display text-[clamp(2.8rem,7vw,5rem)] leading-[0.95] tracking-tight">
+      {c.notFound.title}
+    </h1>
+    <p class="mt-6 max-w-xl text-ink-soft">{c.notFound.body}</p>
+    <p class="mt-2 max-w-xl text-ink-soft" lang="es">
+      El enlace está roto o la página se movió. El portafolio está a un clic.
+    </p>
+    <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 bg-ink px-5 py-3 text-sm text-paper transition-colors hover:bg-accent"
+      >
+        {c.notFound.cta}
+      </a>
+      <a
+        href="/es/"
+        lang="es"
+        hreflang="es"
+        class="inline-flex items-center gap-2 self-center border-b border-ink/30 pb-0.5 text-sm text-ink-soft transition-colors hover:border-accent hover:text-accent"
+      >
+        Ir al inicio
+      </a>
+    </div>
+  </section>
+</BaseLayout>

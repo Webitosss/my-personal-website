@@ -1,0 +1,53 @@
+---
+import { Icon } from 'astro-icon/components';
+import SectionHead from '@/components/SectionHead.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import { projects, alsoBuilt } from '@/data/projects';
+import { t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = t(lang);
+const ordered = [...projects].sort((a, b) => a.order - b.order);
+---
+
+<section id="work" class="section scroll-mt-20 border-t border-line">
+  <div class="shell">
+    <SectionHead eyebrow={c.work.eyebrow} title={c.work.title} intro={c.work.intro} />
+
+    <div class="mt-12">
+      {ordered.map((project) => <ProjectCard project={project} lang={lang} />)}
+    </div>
+
+    <div class="border-t border-line pt-10">
+      <p class="eyebrow">{c.work.alsoBuilt}</p>
+      <ul class="mt-6 grid gap-x-10 gap-y-1 sm:grid-cols-2">
+        {alsoBuilt.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-baseline justify-between gap-4 border-b border-line py-3 transition-colors hover:text-accent"
+            >
+              <span class="text-sm text-ink group-hover:text-accent">
+                {item.name[lang]}
+              </span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-soft">
+                {item.detail[lang]}
+              </span>
+              <Icon
+                name="ph:arrow-up-right"
+                class="size-3.5 shrink-0 text-ink-soft group-hover:text-accent"
+                aria-hidden="true"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,85 @@
+---
+import { Icon } from 'astro-icon/components';
+import { anchor, localePath, t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = t(lang);
+const year = new Date().getFullYear();
+
+const links = [
+  { label: c.nav.work, href: anchor('work', lang) },
+  { label: c.nav.writing, href: localePath('/writing/', lang) },
+  { label: c.nav.uses, href: localePath('/uses/', lang) },
+  { label: c.nav.contact, href: anchor('contact', lang) },
+];
+---
+
+<footer class="border-t border-line">
+  <div class="shell grid gap-10 py-12 md:grid-cols-12 md:py-16">
+    <div class="md:col-span-5">
+      <p class="font-display text-2xl leading-none">
+        Bryan Gallardo<span class="text-accent">.</span>
+      </p>
+      <p class="eyebrow mt-4">{c.site.role} · {c.site.location}</p>
+    </div>
+
+    <nav aria-label="Footer" class="md:col-span-3">
+      <p class="eyebrow">{c.nav.home}</p>
+      <ul class="mt-4 space-y-2 text-sm">
+        {links.map((link) => (
+          <li>
+            <a href={link.href} class="link-underline text-ink-soft hover:text-ink">{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="md:col-span-4">
+      <p class="eyebrow">{c.contact.socials}</p>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li>
+          <a
+            href={c.site.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-underline inline-flex items-center gap-2 text-ink-soft hover:text-ink"
+          >
+            <Icon name="ph:github-logo" class="size-4" aria-hidden="true" />
+            GitHub
+            <Icon name="ph:arrow-up-right" class="size-3" aria-hidden="true" />
+          </a>
+        </li>
+        <li>
+          <a
+            href={c.site.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-underline inline-flex items-center gap-2 text-ink-soft hover:text-ink"
+          >
+            <Icon name="ph:linkedin-logo" class="size-4" aria-hidden="true" />
+            LinkedIn
+            <Icon name="ph:arrow-up-right" class="size-3" aria-hidden="true" />
+          </a>
+        </li>
+        <li>
+          <a
+            href={`mailto:${c.site.email}`}
+            class="link-underline inline-flex items-center gap-2 text-ink-soft hover:text-ink"
+          >
+            <Icon name="ph:envelope-simple" class="size-4" aria-hidden="true" />
+            {c.site.email}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="shell flex flex-col gap-2 border-t border-line py-6 md:flex-row md:items-center md:justify-between">
+    <p class="eyebrow">© {year} {c.footer.rights}</p>
+    <p class="eyebrow normal-case tracking-normal">{c.footer.colophon}</p>
+  </div>
+</footer>

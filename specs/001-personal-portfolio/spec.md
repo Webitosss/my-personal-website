@@ -59,7 +59,7 @@ integration point ships in v1.
 
 - [ ] Adding a project means editing one typed data file.
 - [ ] Adding a note means creating one Markdown file with frontmatter.
-- [ ] `npm run build` fails on a missing dictionary key or malformed content.
+- [ ] `pnpm build` fails on a missing dictionary key or malformed content.
 
 ### US-5 — Persona Mode (P3, deferred)
 
@@ -101,7 +101,7 @@ integration point ships in v1.
 | NFR-003 | Lighthouse ≥ 95 on all four categories |
 | NFR-004 | WCAG 2.2 AA: focus, contrast, targets, landmarks, reduced motion |
 | NFR-005 | Builds and renders without client-side JavaScript for all content |
-| NFR-006 | Deploys on Cloudflare Pages from `main`, build `npm run build`, output `dist` |
+| NFR-006 | Deploys on Cloudflare Pages from `main`, build `pnpm build`, output `dist` |
 | NFR-007 | Content edits require only `src/data/*` or `src/content/writing/*`, never markup |
 
 ## 8. Dependencies & assumptions

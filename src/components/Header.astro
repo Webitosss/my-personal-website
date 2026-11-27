@@ -1,0 +1,115 @@
+---
+import { Icon } from 'astro-icon/components';
+import { anchor, localePath, t, type Lang } from '@/i18n';
+import { features } from '@/config/features';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  altPath: string;
+}
+
+const { lang, path, altPath } = Astro.props;
+const c = t(lang);
+
+const navItems = [
+  { label: c.nav.work, href: anchor('work', lang) },
+  { label: c.nav.writing, href: localePath('/writing/', lang) },
+  { label: c.nav.uses, href: localePath('/uses/', lang) },
+  { label: c.nav.contact, href: anchor('contact', lang) },
+];
+
+const langs = [
+  { code: 'en' as const, label: 'EN', name: c.nav.english, href: lang === 'en' ? path : altPath },
+  { code: 'es' as const, label: 'ES', name: c.nav.spanish, href: lang === 'es' ? path : altPath },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur-sm">
+  <div class="shell flex h-16 items-center justify-between gap-6 md:h-20">
+    <a
+      href={localePath('/', lang)}
+      class="font-display text-[1.15rem] leading-none tracking-tight md:text-[1.25rem]"
+    >
+      Bryan Gallardo<span class="text-accent">.</span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-8 md:flex">
+      {navItems.map((item) => (
+        <a href={item.href} class="link-underline text-sm text-ink-soft hover:text-ink">
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2 md:gap-4">
+      <nav
+        aria-label={c.nav.language}
+        class="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em]"
+      >
+        {langs.map((item, index) => (
+          <>
+            {index > 0 && <span class="text-line" aria-hidden="true">/</span>}
+            <a
+              href={item.href}
+              hreflang={item.code}
+              lang={item.code}
+              aria-current={lang === item.code ? 'page' : undefined}
+              aria-label={item.name}
+              class:list={[
+                'px-1 py-1 transition-colors',
+                lang === item.code ? 'text-ink' : 'text-ink-soft hover:text-accent',
+              ]}
+            >
+              {item.label}
+            </a>
+          </>
+        ))}
+      </nav>
+
+      <a
+        href={c.site.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden h-11 w-11 items-center justify-center text-ink-soft transition-colors hover:text-accent md:inline-flex"
+        aria-label={`${c.a11y.github} (${c.a11y.external})`}
+      >
+        <Icon name="ph:github-logo" class="size-5" aria-hidden="true" />
+      </a>
+
+      {features.personaMode && (
+        <button type="button" class="hidden" aria-pressed="false">Persona Mode</button>
+      )}
+
+      <details class="relative md:hidden">
+        <summary
+          class="flex h-11 w-11 cursor-pointer list-none items-center justify-center text-ink [&::-webkit-details-marker]:hidden"
+          aria-label={c.nav.menu}
+        >
+          <Icon name="ph:list" class="size-6" aria-hidden="true" />
+        </summary>
+        <div class="absolute right-0 top-[calc(100%+0.75rem)] w-64 border border-line bg-paper p-5">
+          <nav aria-label="Mobile" class="flex flex-col">
+            {navItems.map((item) => (
+              <a
+                href={item.href}
+                class="border-b border-line py-3 text-sm text-ink first:pt-0 last:border-0"
+              >
+                {item.label}
+              </a>
+            ))}
+            <a
+              href={c.site.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft"
+            >
+              <Icon name="ph:github-logo" class="size-4" aria-hidden="true" />
+              GitHub
+            </a>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

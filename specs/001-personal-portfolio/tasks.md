@@ -40,7 +40,7 @@ Legend: `[x]` done · `[ ]` open · IDs map to requirements in `spec.md`.
 - [ ] T025 Responsive pass at 375/768/1024/1440 (NFR-004)
 - [ ] T026 Keyboard + reduced-motion pass (FR-018, NFR-004)
 - [ ] T027 Contrast audit against rendered tokens (NFR-004)
-- [ ] T028 `npm run check && npm run build` clean (NFR-002)
+- [ ] T028 `pnpm check && pnpm build` clean (NFR-002)
 - [ ] T029 Lighthouse ≥ 95 across categories (NFR-003)
 - [ ] T030 Cloudflare Pages config documented in `quickstart.md` (NFR-006)
 

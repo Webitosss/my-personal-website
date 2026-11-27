@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHead from '@/components/SectionHead.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import { getCollection } from 'astro:content';
+import { localePath, t, type Lang } from '@/i18n';
+import { sortPosts, type Post } from '@/lib/posts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = t(lang);
+
+const posts: Post[] = sortPosts(
+  await getCollection('writing', ({ data }) => data.lang === lang && data.draft !== true),
+);
+
+const path = localePath('/writing/', lang);
+const altPath = localePath('/writing/', lang === 'es' ? 'en' : 'es');
+---
+
+<BaseLayout
+  lang={lang}
+  title={c.meta.writing.title}
+  description={c.meta.writing.description}
+  path={path}
+  altPath={altPath}
+>
+  <div class="shell pt-14 md:pt-20">
+    <SectionHead eyebrow={c.writing.eyebrow} title={c.writing.title} intro={c.writing.intro} />
+  </div>
+
+  <div class="shell pb-20 md:pb-28">
+    <div class="mt-10 border-b border-line">
+      {posts.length > 0 ? (
+        posts.map((post) => <ArticleCard post={post} lang={lang} />)
+      ) : (
+        <p class="py-8 text-sm text-ink-soft">{c.writing.empty}</p>
+      )}
+    </div>
+  </div>
+</BaseLayout>

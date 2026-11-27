@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import WorkSection from '@/components/WorkSection.astro';
+import AboutSection from '@/components/AboutSection.astro';
+import ExperienceSection from '@/components/ExperienceSection.astro';
+import WritingPreview from '@/components/WritingPreview.astro';
+import ContactSection from '@/components/ContactSection.astro';
+import { sortPosts, type Post } from '@/lib/posts';
+import { t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = t(lang);
+
+const posts: Post[] = sortPosts(
+  await getCollection('writing', ({ data }) => data.lang === lang && data.draft !== true),
+).slice(0, 2);
+
+const path = lang === 'es' ? '/es/' : '/';
+const altPath = lang === 'es' ? '/' : '/es/';
+---
+
+<BaseLayout
+  lang={lang}
+  title={c.meta.home.title}
+  description={c.meta.home.description}
+  path={path}
+  altPath={altPath}
+>
+  <Hero lang={lang} />
+  <WorkSection lang={lang} />
+  <AboutSection lang={lang} />
+  <ExperienceSection lang={lang} />
+  <WritingPreview lang={lang} posts={posts} />
+  <ContactSection lang={lang} />
+</BaseLayout>

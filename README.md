@@ -11,10 +11,10 @@ JetBrains Mono · Cloudflare Pages.
 ## Development
 
 ```bash
-npm install
-npm run dev      # http://localhost:4321
-npm run check
-npm run build
+pnpm install
+pnpm dev      # http://localhost:4321
+pnpm check
+pnpm build
 ```
 
 ## Documentation (SDD)

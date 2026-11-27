@@ -1,0 +1,77 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { Icon } from 'astro-icon/components';
+import { formatDate, localePath, t, type Lang } from '@/i18n';
+import { postPath, type Post } from '@/lib/posts';
+
+interface Props {
+  post: Post;
+  altPath: string;
+}
+
+const { post, altPath } = Astro.props;
+const lang = post.data.lang;
+const c = t(lang);
+const { Content } = await render(post);
+const path = postPath(post);
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${post.data.title} — Bryan Gallardo`}
+  description={post.data.description}
+  path={path}
+  altPath={altPath}
+  type="article"
+  published={post.data.date.toISOString()}
+>
+  <article class="shell max-w-3xl py-12 md:py-20">
+    <a
+      href={localePath('/writing/', lang)}
+      class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft transition-colors hover:text-accent"
+    >
+      <Icon name="ph:arrow-left" class="size-3.5" aria-hidden="true" />
+      {c.writing.back}
+    </a>
+
+    <header class="mt-8 border-b border-line pb-10">
+      <p class="eyebrow">{formatDate(post.data.date, lang)}</p>
+      <h1 class="mt-4 font-display text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.03] tracking-tight">
+        {post.data.title}
+      </h1>
+      <p class="mt-5 max-w-prose text-ink-soft">{post.data.description}</p>
+      {post.data.tags.length > 0 && (
+        <ul class="mt-6 flex flex-wrap gap-2">
+          {post.data.tags.map((tag) => (
+            <li class="border border-line px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-soft">
+              {tag}
+            </li>
+          ))}
+        </ul>
+      )}
+    </header>
+
+    <div class="prose-editorial mt-10">
+      <Content />
+    </div>
+
+    <footer class="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+      <a
+        href={localePath('/writing/', lang)}
+        class="inline-flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-accent"
+      >
+        <Icon name="ph:arrow-left" class="size-4" aria-hidden="true" />
+        {c.writing.back}
+      </a>
+      <a
+        href={altPath}
+        hreflang={lang === 'en' ? 'es' : 'en'}
+        class="inline-flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-accent"
+      >
+        {c.writing.translation}
+        <Icon name="ph:arrow-right" class="size-4" aria-hidden="true" />
+      </a>
+    </footer>
+  </article>
+</BaseLayout>

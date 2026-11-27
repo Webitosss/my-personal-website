@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { usesGroups } from '@/data/uses';
+import { localePath, t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = t(lang);
+const path = localePath('/uses/', lang);
+const altPath = localePath('/uses/', lang === 'es' ? 'en' : 'es');
+---
+
+<BaseLayout
+  lang={lang}
+  title={c.meta.uses.title}
+  description={c.meta.uses.description}
+  path={path}
+  altPath={altPath}
+>
+  <div class="shell max-w-4xl py-14 md:py-20">
+    <p class="eyebrow">{c.uses.eyebrow}</p>
+    <h1 class="mt-4 font-display text-[clamp(2.6rem,5.5vw,4.2rem)] leading-[0.98] tracking-tight">
+      {c.uses.title}
+    </h1>
+    <p class="mt-6 max-w-xl text-ink-soft">{c.uses.intro}</p>
+
+    <dl class="mt-14">
+      {usesGroups.map((group) => (
+        <div class="grid gap-4 border-t border-line py-7 md:grid-cols-12 md:gap-8">
+          <dt class="eyebrow md:col-span-3">{group.label[lang]}</dt>
+          <dd class="md:col-span-9">
+            <ul class="flex flex-wrap gap-x-3 gap-y-2">
+              {group.items.map((item, index) => (
+                <li class="flex items-center gap-3 text-sm text-ink">
+                  {item}
+                  {index < group.items.length - 1 && (
+                    <span class="text-line" aria-hidden="true">/</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+
+    <p class="mt-10 border-t border-line pt-6 font-mono text-[11px] uppercase leading-relaxed tracking-[0.12em] text-ink-soft">
+      {lang === 'es'
+        ? 'Este sitio: Astro · Tailwind CSS · Instrument Serif, Inter y JetBrains Mono'
+        : 'This site: Astro · Tailwind CSS · Instrument Serif, Inter and JetBrains Mono'}
+    </p>
+  </div>
+</BaseLayout>

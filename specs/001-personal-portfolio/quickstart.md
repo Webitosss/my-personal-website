@@ -3,16 +3,16 @@
 ## Requirements
 
 - Node.js 20+ (developed on 26)
-- npm 10+
+- pnpm 10+
 
 ## Commands
 
 ```bash
-npm install          # install dependencies
-npm run dev          # http://localhost:4321
-npm run check        # Astro + TypeScript diagnostics
-npm run build        # static output in dist/
-npm run preview      # serve dist/ locally
+pnpm install         # install dependencies
+pnpm dev             # http://localhost:4321
+pnpm check           # Astro + TypeScript diagnostics
+pnpm build           # static output in dist/
+pnpm preview         # serve dist/ locally
 ```
 
 ## Editing content
@@ -50,7 +50,7 @@ draft: false
 ```
 
 The Spanish file uses `lang: es` and the same `translationKey` so the two versions
-link to each other. Drafts never render. `npm run build` fails if frontmatter is
+link to each other. Drafts never render. `pnpm build` fails if frontmatter is
 invalid.
 
 ### UI copy
@@ -68,7 +68,7 @@ colours, fonts or shadows at the component level.
 | Setting | Value |
 |---|---|
 | Framework preset | Astro |
-| Build command | `npm run build` |
+| Build command | `pnpm build` |
 | Output directory | `dist` |
 | Node version | 20 or newer |
 | Production branch | `main` |

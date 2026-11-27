@@ -83,7 +83,7 @@ inline enhancement; mobile navigation uses `<details>` so it works with JS disab
 
 ## 8. Verification
 
-- `npm run check` (Astro + TS diagnostics) and `npm run build` must pass.
+- `pnpm check` (Astro + TS diagnostics) and `pnpm build` must pass.
 - Manual matrix: 375 / 768 / 1024 / 1440 px, keyboard-only pass, reduced motion on.
 - Contrast re-checked against the rendered tokens; no colour introduced outside `@theme`.
 - Deploy preview on Cloudflare Pages before merging to `main`.

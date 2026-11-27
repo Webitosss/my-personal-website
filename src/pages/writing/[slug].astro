@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import ArticlePage from '@/components/pages/ArticlePage.astro';
+import { localePath } from '@/i18n';
+import { postPath, postSlug, type Post } from '@/lib/posts';
+
+export async function getStaticPaths() {
+  const all = await getCollection('writing', ({ data }) => data.draft !== true);
+  const posts = all.filter((post) => post.data.lang === 'en');
+
+  return posts.map((post) => {
+    const translation = all.find(
+      (candidate) =>
+        candidate.data.lang === 'es' &&
+        post.data.translationKey &&
+        candidate.data.translationKey === post.data.translationKey,
+    );
+
+    return {
+      params: { slug: postSlug(post) },
+      props: {
+        post,
+        altPath: translation ? postPath(translation) : localePath('/writing/', 'es'),
+      },
+    };
+  });
+}
+
+interface Props {
+  post: Post;
+  altPath: string;
+}
+
+const { post, altPath } = Astro.props;
+---
+
+<ArticlePage post={post} altPath={altPath} />
