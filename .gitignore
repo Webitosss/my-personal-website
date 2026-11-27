@@ -24,5 +24,8 @@ pnpm-debug.log*
 # astro
 .env.production
 
+# local QA screenshots
+.qa/
+
 # local agent skills / tooling
 .opencode/

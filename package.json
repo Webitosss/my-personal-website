@@ -12,7 +12,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "qa:a11y": "node scripts/a11y-audit.mjs",
+    "qa:perf": "node scripts/perf-check.mjs",
+    "qa:shots": "node scripts/screenshots.mjs",
+    "qa:lighthouse": "lighthouse http://127.0.0.1:4321/ --quiet --chrome-flags=\"--headless=new --no-sandbox\" --output=json --output-path=./.qa/lighthouse.json --only-categories=performance,accessibility,best-practices,seo"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
@@ -29,6 +33,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "lighthouse": "^13.6.0",
+    "playwright": "^1.65.1",
     "typescript": "^6.0.3"
   }
 }
