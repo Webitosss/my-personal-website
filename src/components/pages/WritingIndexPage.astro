@@ -29,13 +29,13 @@ const altPath = localePath('/writing/', lang === 'es' ? 'en' : 'es');
   altPath={altPath}
 >
   <div class="shell pt-14 md:pt-20">
-    <SectionHead eyebrow={c.writing.eyebrow} title={c.writing.title} intro={c.writing.intro} />
+    <SectionHead as="h1" eyebrow={c.writing.eyebrow} title={c.writing.title} intro={c.writing.intro} />
   </div>
 
   <div class="shell pb-20 md:pb-28">
     <div class="mt-10 border-b border-line">
       {posts.length > 0 ? (
-        posts.map((post) => <ArticleCard post={post} lang={lang} />)
+        posts.map((post) => <ArticleCard post={post} lang={lang} as="h2" />)
       ) : (
         <p class="py-8 text-sm text-ink-soft">{c.writing.empty}</p>
       )}

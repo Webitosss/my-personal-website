@@ -6,9 +6,11 @@ import { postPath, type Post } from '@/lib/posts';
 interface Props {
   post: Post;
   lang: Lang;
+  as?: 'h2' | 'h3';
 }
 
-const { post, lang } = Astro.props;
+const { post, lang, as = 'h3' } = Astro.props;
+const Heading = as;
 const c = t(lang);
 const href = postPath(post);
 ---
@@ -19,15 +21,15 @@ const href = postPath(post);
       {formatDate(post.data.date, lang)}
     </p>
     <div class="md:col-span-9">
-      <h3 class="font-display text-2xl leading-snug text-ink md:text-[1.75rem]">
+      <Heading class="font-display text-2xl leading-snug text-ink md:text-[1.75rem]">
         <a href={href} class="link-underline">{post.data.title}</a>
-      </h3>
+      </Heading>
       <p class="mt-2 max-w-prose text-sm leading-relaxed text-ink-soft">
         {post.data.description}
       </p>
       <a
         href={href}
-        class="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft transition-colors hover:text-accent"
+        class="mt-4 inline-flex min-h-11 items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft transition-colors hover:text-accent"
       >
         {c.writing.read}
         <Icon name="ph:arrow-right" class="size-3.5" aria-hidden="true" />

@@ -36,9 +36,10 @@ Lighthouse ≥ 95 in performance, accessibility, best practices and SEO.
 ## V. Accessibility (WCAG 2.2 AA)
 
 Visible focus on every interactive element, 4.5:1 text contrast, 3:1 for
-meaningful non-text UI, 44 px minimum tap targets, semantic landmarks, skip
-link, correct `lang` per page, and full support for `prefers-reduced-motion`.
-Colour is never the only carrier of meaning.
+meaningful non-text UI, 44 px targets for standalone controls (buttons, icon
+buttons, navigation rows), and WCAG 2.2 minimum target spacing for inline links.
+Semantic landmarks, skip link, correct `lang` per page, and full support for
+`prefers-reduced-motion`. Colour is never the only carrier of meaning.
 
 ## VI. Editorial discipline
 

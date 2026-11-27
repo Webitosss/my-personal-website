@@ -25,42 +25,19 @@ const linkLabel = primary
   <div class="grid gap-6 md:grid-cols-12 md:gap-10">
     <div class="md:col-span-6">
       {project.image ? (
-        primary ? (
-          <a
-            href={primary.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group block aspect-[16/10] overflow-hidden border border-line bg-surface"
-            tabindex="-1"
-            aria-hidden="true"
-          >
-            <Image
-              src={project.image}
-              alt={project.imageAlt?.[lang] ?? project.title}
-              widths={[600, 900, 1200]}
-              sizes="(min-width: 768px) 45vw, 92vw"
-              format="webp"
-              quality={82}
-              loading="lazy"
-              decoding="async"
-              class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-            />
-          </a>
-        ) : (
-          <div class="aspect-[16/10] overflow-hidden border border-line bg-surface">
-            <Image
-              src={project.image}
-              alt={project.imageAlt?.[lang] ?? project.title}
-              widths={[600, 900, 1200]}
-              sizes="(min-width: 768px) 45vw, 92vw"
-              format="webp"
-              quality={82}
-              loading="lazy"
-              decoding="async"
-              class="h-full w-full object-cover object-top"
-            />
-          </div>
-        )
+        <div class="group aspect-[16/10] overflow-hidden border border-line bg-surface">
+          <Image
+            src={project.image}
+            alt={project.imageAlt?.[lang] ?? project.title}
+            widths={[600, 900, 1200]}
+            sizes="(min-width: 768px) 45vw, 92vw"
+            format="webp"
+            quality={82}
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          />
+        </div>
       ) : (
         <div
           class="flex aspect-[16/10] flex-col justify-between border border-line bg-surface p-6 md:p-8"
@@ -85,7 +62,7 @@ const linkLabel = primary
             href={primary.href}
             target="_blank"
             rel="noopener noreferrer"
-            class="link-underline"
+            class="link-underline inline-block py-1"
           >
             {project.title}
           </a>
@@ -114,7 +91,7 @@ const linkLabel = primary
             href={primary.href}
             target="_blank"
             rel="noopener noreferrer"
-            class="ml-auto inline-flex items-center gap-1.5 border-b border-ink/30 pb-0.5 text-sm text-ink transition-colors hover:border-accent hover:text-accent"
+            class="ml-auto inline-flex min-h-11 items-center gap-1.5 border-b border-ink/30 pb-0.5 text-sm text-ink transition-colors hover:border-accent hover:text-accent"
           >
             {linkLabel}
             <span class="sr-only"> ({c.a11y.external})</span>

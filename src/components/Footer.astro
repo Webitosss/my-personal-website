@@ -27,12 +27,12 @@ const links = [
       <p class="eyebrow mt-4">{c.site.role} · {c.site.location}</p>
     </div>
 
-    <nav aria-label="Footer" class="md:col-span-3">
+    <nav aria-label={c.nav.footer} class="md:col-span-3">
       <p class="eyebrow">{c.nav.home}</p>
       <ul class="mt-4 space-y-2 text-sm">
         {links.map((link) => (
           <li>
-            <a href={link.href} class="link-underline text-ink-soft hover:text-ink">{link.label}</a>
+            <a href={link.href} class="link-underline inline-block py-1 text-ink-soft hover:text-ink">{link.label}</a>
           </li>
         ))}
       </ul>
@@ -46,7 +46,7 @@ const links = [
             href={c.site.github}
             target="_blank"
             rel="noopener noreferrer"
-            class="link-underline inline-flex items-center gap-2 text-ink-soft hover:text-ink"
+            class="link-underline inline-flex items-center gap-2 py-1 text-ink-soft hover:text-ink"
           >
             <Icon name="ph:github-logo" class="size-4" aria-hidden="true" />
             GitHub
@@ -58,7 +58,7 @@ const links = [
             href={c.site.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            class="link-underline inline-flex items-center gap-2 text-ink-soft hover:text-ink"
+            class="link-underline inline-flex items-center gap-2 py-1 text-ink-soft hover:text-ink"
           >
             <Icon name="ph:linkedin-logo" class="size-4" aria-hidden="true" />
             LinkedIn
@@ -68,7 +68,7 @@ const links = [
         <li>
           <a
             href={`mailto:${c.site.email}`}
-            class="link-underline inline-flex items-center gap-2 text-ink-soft hover:text-ink"
+            class="link-underline inline-flex items-center gap-2 py-1 text-ink-soft hover:text-ink"
           >
             <Icon name="ph:envelope-simple" class="size-4" aria-hidden="true" />
             {c.site.email}

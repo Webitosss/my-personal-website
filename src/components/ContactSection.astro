@@ -27,7 +27,7 @@ const socials = [
         <p class="mt-6 max-w-xl text-paper/70">{c.contact.body}</p>
         <a
           href={`mailto:${c.site.email}`}
-          class="mt-10 inline-block border-b border-paper/30 pb-1 font-display text-2xl transition-colors hover:border-paper md:text-3xl"
+          class="mt-10 inline-block border-b border-paper/30 py-1 font-display text-2xl transition-colors hover:border-paper md:text-3xl"
           aria-label={`${c.a11y.email}: ${c.site.email}`}
         >
           {c.site.email}
@@ -43,7 +43,7 @@ const socials = [
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group inline-flex items-center gap-2 text-sm text-paper/80 transition-colors hover:text-paper"
+                class="group inline-flex min-h-11 items-center gap-2 text-sm text-paper/80 transition-colors hover:text-paper"
               >
                 <Icon name={social.icon} class="size-4" aria-hidden="true" />
                 {social.label}
@@ -59,7 +59,7 @@ const socials = [
             <a
               href="/cv/Bryan_Gallardo_CV_EN.pdf"
               download
-              class="inline-flex items-center gap-2 border-b border-paper/30 pb-0.5 text-sm text-paper/80 transition-colors hover:border-paper hover:text-paper"
+              class="inline-flex min-h-11 items-center gap-2 border-b border-paper/30 pb-0.5 text-sm text-paper/80 transition-colors hover:border-paper hover:text-paper"
             >
               <Icon name="ph:download-simple" class="size-4" aria-hidden="true" />
               {c.contact.cvCta}
