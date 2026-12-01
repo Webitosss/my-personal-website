@@ -28,7 +28,7 @@ export const en = {
     eyebrow: 'Software Developer · Mazatlán, MX',
     pitch:
       'I build full web products: Next.js and React on the front, NestJS and Python on the back. Three of them are live right now.',
-    availability: 'Open to junior full-stack roles · Remote or Mazatlán',
+    availability: 'Open to junior full-stack roles · Remote · Open to relocation',
     ctaWork: 'View selected work',
     ctaCv: 'Download CV',
     ctaCvNote: 'PDF · English',
@@ -54,7 +54,7 @@ export const en = {
     body: [
       'I am a software developer from Mazatlán. I finished a B.S. in Computer Science at the Universidad Autónoma de Sinaloa in 2026, and I have been writing production code since: two Next.js applications at Solemti and a booking site for a real spa client.',
       'I like the parts of the job that are easy to skip: data models, error states, the bug that only appears twice a day. My best work is full-stack — a typed front end, a clean API and a schema that makes the next feature cheap.',
-      'I am looking for a junior full-stack role where code review is taken seriously, in Mazatlán or remote.',
+      'I am looking for a junior full-stack role where code review is taken seriously. I am based in Mazatlán and happy to relocate; remote works too.',
     ],
     skillsTitle: 'Working stack',
     skillGroups: [
@@ -92,7 +92,7 @@ export const en = {
   contact: {
     eyebrow: '06 — Contact',
     title: "Let's build something.",
-    body: 'I am open to junior full-stack roles and freelance web work — in Mazatlán or remote. Email is the fastest way to reach me.',
+    body: 'I am open to junior full-stack roles and freelance web work — remote, or in another city for the right team. Email is the fastest way to reach me.',
     emailLabel: 'Email',
     cvCta: 'Download CV',
     socials: 'Elsewhere',
