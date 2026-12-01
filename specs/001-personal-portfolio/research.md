@@ -12,7 +12,7 @@
 | D8 | Local screenshots through `astro:assets` | hotlinked screenshots, no imagery | Local WebP output is fast, stable and cacheable; hotlinks rot. Cards without a public demo use a typographic panel rather than a fake mockup. |
 | D9 | `<details>` mobile navigation | client-side menu state, framework island | Works with JS disabled and is keyboard-accessible by default; keeps the JS budget near zero. |
 | D10 | Cloudflare Pages | Vercel, Netlify | Static output; free tier, global CDN, `_headers` support, no adapter required. Vercel was already used for MSpa, which keeps the portfolio independent of the client's platform. |
-| D11 | Phone number omitted | publishing CV phone | Public phone numbers are scraped. Email, LinkedIn and GitHub are enough for a first contact. |
+| D11 | Phone number omitted from the site and from both CV PDFs | publishing CV phone | Public phone numbers are scraped. Email, LinkedIn and GitHub are enough for a first contact. |
 | D12 | English default at `/` | Spanish default | Owner's choice for international reach; Spanish is reachable in one click and fully translated, not a machine translation. |
 | D13 | Notes seeded from real work | empty writing section | A writing section with no posts is a dead link in the nav; two short, factual notes are better than an empty state, and they give recruiters proof of reasoning. |
 | D14 | Persona Mode as a content layer | theme replacement | A second dictionary plus accent-token override reuses the i18n architecture and cannot break layout. Flag stays `false` until content exists. |
