@@ -120,18 +120,8 @@ export const alsoBuilt = [
     href: 'https://github.com/Webitosss/user-management',
   },
   {
-    name: { en: 'Multilingual corpus', es: 'Corpus multilingüe' },
-    detail: { en: 'PHP · Mayo–Yoreme', es: 'PHP · Mayo-Yoreme' },
-    href: 'https://github.com/Webitosss/SS-DesarolloCorpusMultilingue',
-  },
-  {
     name: { en: 'NestJS Pokédex', es: 'Pokédex en NestJS' },
     detail: { en: 'NestJS · REST', es: 'NestJS · REST' },
     href: 'https://github.com/Webitosss/nest-pokedex',
-  },
-  {
-    name: { en: 'Admin todos', es: 'Admin de tareas' },
-    detail: { en: 'TypeScript · CRUD', es: 'TypeScript · CRUD' },
-    href: 'https://github.com/Webitosss/admin-todos',
   },
 ];
