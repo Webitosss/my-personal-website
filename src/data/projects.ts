@@ -50,7 +50,7 @@ export const projects: Project[] = [
   },
   {
     id: 'hunter-x-hijinks',
-    order: 2,
+    order: 4,
     year: '2026',
     title: 'Hunter x Hijinks',
     kicker: { en: 'Roblox game · Solo project', es: 'Juego de Roblox · Proyecto propio' },
@@ -72,7 +72,7 @@ export const projects: Project[] = [
   },
   {
     id: 'mayo-yoreme',
-    order: 3,
+    order: 2,
     year: '2025',
     title: 'Mayo–Yoreme translator',
     kicker: { en: 'Institutional tool · Team of five', es: 'Herramienta institucional · Equipo de cinco' },
@@ -95,7 +95,7 @@ export const projects: Project[] = [
   },
   {
     id: 'attendance',
-    order: 4,
+    order: 3,
     year: '2025',
     title: 'Emotion-aware attendance',
     kicker: { en: 'Degree project · React + Python', es: 'Proyecto de titulación · React + Python' },
