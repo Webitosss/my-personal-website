@@ -76,7 +76,7 @@ integration point ships in v1.
 | FR-003 | Language switch maps `/x` ⇄ `/es/x`, preserving the page, and sets `aria-current` |
 | FR-004 | Work items show image (when available), year, title, summary, stack, and a single external CTA |
 | FR-005 | All external links use `target="_blank"` + `rel="noopener noreferrer"` |
-| FR-006 | CV PDF is downloadable and labelled `CV (PDF · English)` in both locales |
+| FR-006 | Each locale links its own CV PDF (EN → `CV_EN.pdf`, ES → `CV_ES.pdf`) and the label states the language |
 | FR-007 | Writing index lists published posts for the active locale, newest first |
 | FR-008 | Article pages render Markdown, expose date, back link and translation link |
 | FR-009 | RSS feed per locale at `/rss.xml`, `/es/rss.xml` |
@@ -107,6 +107,6 @@ integration point ships in v1.
 ## 8. Dependencies & assumptions
 
 - Domain `bryangallardo.dev` is owned/reserved by the owner.
-- CV is available as a single English PDF and is intentionally reused on `/es/`.
+- CVs exist in English and Spanish and are linked per locale; the PDFs themselves are unmodified owner documents.
 - MSpa, Hunter x Hijinks and Mayo–Yoreme stay publicly reachable.
 - No analytics or cookie banner is required, because no tracking is added.

@@ -107,8 +107,8 @@ export const projects: Project[] = [
       en: 'FastAPI runs the inference, vector embeddings live in PostgreSQL, and a React interface gives teachers the daily view.',
       es: 'FastAPI ejecuta la inferencia, los embeddings viven en PostgreSQL y una interfaz en React le da al docente la vista del día.',
     },
-    stack: ['React', 'FastAPI', 'PostgreSQL'],
-    role: { en: 'Full-stack', es: 'Full-stack' },
+    stack: ['React', 'FastAPI', 'PostgreSQL', 'pgvector'],
+    role: { en: 'Team project · Full-stack', es: 'Proyecto en equipo · Full-stack' },
     links: [],
   },
 ];

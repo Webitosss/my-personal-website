@@ -7,6 +7,7 @@ export const en = {
     role: 'Software Developer',
     location: 'Mazatlán, México',
     email: 'bryanprob@gmail.com',
+    cvPath: '/cv/Bryan_Gallardo_CV_EN.pdf',
     github: 'https://github.com/Webitosss',
     linkedin: 'https://www.linkedin.com/in/gallardo-valadez-bryan-orlando/',
   },
@@ -94,7 +95,7 @@ export const en = {
     title: "Let's build something.",
     body: 'I am open to junior full-stack roles and freelance web work — remote, or in another city for the right team. Email is the fastest way to reach me.',
     emailLabel: 'Email',
-    cvCta: 'Download CV',
+    cvCta: 'Download CV (PDF · English)',
     socials: 'Elsewhere',
   },
   footer: {

@@ -51,7 +51,7 @@ The small CLS comes from `font-display: swap` and is well under the 0.1 threshol
 - Language switch maps `/writing/nextjs-popup-login/` → `/es/writing/nextjs-popup-login/`.
 - Sitemap lists 10 indexable URLs (404 excluded) with `xhtml:link` alternates.
 - RSS feeds valid for both locales; `robots.txt` points at `sitemap-index.xml`.
-- CV PDF served with HTTP 200 (302 KB).
+- CV PDFs served with HTTP 200 (EN 296 KB, ES 298 KB), linked per locale.
 
 ## 6. Responsive
 

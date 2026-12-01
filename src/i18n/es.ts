@@ -9,6 +9,7 @@ export const es: Dict = {
     role: 'Desarrollador de software',
     location: 'Mazatlán, México',
     email: 'bryanprob@gmail.com',
+    cvPath: '/cv/Bryan_Gallardo_CV_ES.pdf',
     github: 'https://github.com/Webitosss',
     linkedin: 'https://www.linkedin.com/in/gallardo-valadez-bryan-orlando/',
   },
@@ -33,7 +34,7 @@ export const es: Dict = {
     availability: 'Abierto a puestos junior full-stack · Remoto · Dispuesto a mudarme',
     ctaWork: 'Ver trabajo seleccionado',
     ctaCv: 'Descargar CV',
-    ctaCvNote: 'PDF · Inglés',
+    ctaCvNote: 'PDF · Español',
     meta: [
       { label: 'Base', value: 'Mazatlán, Sinaloa' },
       { label: 'Enfoque', value: 'Next.js · NestJS · Python' },
@@ -96,7 +97,7 @@ export const es: Dict = {
     title: 'Construyamos algo.',
     body: 'Estoy abierto a puestos junior full-stack y trabajo freelance, en remoto o en otra ciudad si el equipo lo vale. El correo es la vía más rápida para encontrarme.',
     emailLabel: 'Correo',
-    cvCta: 'Descargar CV',
+    cvCta: 'Descargar CV (PDF · Español)',
     socials: 'En otros lados',
   },
   footer: {

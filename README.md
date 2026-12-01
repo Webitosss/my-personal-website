@@ -46,6 +46,6 @@ The project is specified before it is built. Start here:
 
 ## Content sources
 
-- CV: `public/cv/Bryan_Gallardo_CV_EN.pdf`
+- CV: `public/cv/Bryan_Gallardo_CV_EN.pdf` and `public/cv/Bryan_Gallardo_CV_ES.pdf`
 - Projects: MSpa, Hunter x Hijinks, Mayo–Yoreme translator, emotion-aware attendance
 - Contact: bryanprob@gmail.com · [GitHub](https://github.com/Webitosss) · [LinkedIn](https://www.linkedin.com/in/gallardo-valadez-bryan-orlando/)

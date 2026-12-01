@@ -19,7 +19,8 @@ reflected here in the same commit.
 | `/es/rss.xml` | `src/pages/es/rss.xml.ts` | `/rss.xml` | Feed (ES) |
 | `/404.html` | `src/pages/404.astro` | — | Not found, bilingual body |
 | `/og.png` | `public/og.png` | — | Social card, 1200×630 |
-| `/cv/Bryan_Gallardo_CV_EN.pdf` | `public/cv/` | same file | CV download |
+| `/cv/Bryan_Gallardo_CV_EN.pdf` | `public/cv/` | — | CV download (EN pages) |
+| `/cv/Bryan_Gallardo_CV_ES.pdf` | `public/cv/` | — | CV download (ES pages) |
 
 Rules:
 

@@ -17,7 +17,7 @@ export const timeline: TimelineEntry[] = [
     kind: 'work',
     period: 'Feb — Jun 2026',
     title: { en: 'Web Development Intern', es: 'Practicante de desarrollo web' },
-    org: 'SolemtI',
+    org: 'Solemti',
     place: 'Mazatlán',
     points: {
       en: [
