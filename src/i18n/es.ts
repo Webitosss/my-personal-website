@@ -54,7 +54,7 @@ export const es: Dict = {
     eyebrow: '02 — Sobre mí',
     title: 'Un desarrollador para las partes poco glamorosas',
     body: [
-      'Soy desarrollador de software y soy de Mazatlán. Terminé la Licenciatura en Informática en la Universidad Autónoma de Sinaloa en 2026, y desde entonces escribo código en producción: dos aplicaciones Next.js en SolemtI y un sitio de reservas para un spa real.',
+      'Soy desarrollador de software y soy de Mazatlán. Terminé la Licenciatura en Informática en la Universidad Autónoma de Sinaloa en 2026, y desde entonces escribo código en producción: dos aplicaciones Next.js en Solemti y un sitio de reservas para un spa real.',
       'Me gustan las partes del oficio que son fáciles de saltarse: los modelos de datos, los estados de error, el bug que solo aparece dos veces al día. Mi mejor trabajo es full-stack: un front tipado, una API limpia y un esquema que abarata la siguiente funcionalidad.',
       'Busco un puesto junior full-stack donde la revisión de código se tome en serio, en Mazatlán o en remoto.',
     ],
@@ -94,7 +94,7 @@ export const es: Dict = {
   contact: {
     eyebrow: '06 — Contacto',
     title: 'Construyamos algo.',
-    body: 'Estoy abierto a puestos junior full-stack, trabajo freelance e internados, en Mazatlán o en remoto. El correo es la vía más rápida para encontrarme.',
+    body: 'Estoy abierto a puestos junior full-stack y trabajo freelance, en Mazatlán o en remoto. El correo es la vía más rápida para encontrarme.',
     emailLabel: 'Correo',
     cvCta: 'Descargar CV',
     socials: 'En otros lados',
