@@ -49,6 +49,9 @@ The small CLS comes from `font-display: swap` and is well under the 0.1 threshol
 
 - Canonical, `hreflang` en/es and `x-default` verified on home, article and Uses pages.
 - Language switch maps `/writing/nextjs-popup-login/` → `/es/writing/nextjs-popup-login/`.
+- Scroll position survives the switch: `/` → `/es/` kept 1600 px, `/writing/` →
+  `/es/writing/` kept 490 px, `/uses/` → `/es/uses/` kept 250 px, and
+  `/#writing` → `/es/#writing` jumped to the section (4710 px).
 - Sitemap lists 10 indexable URLs (404 excluded) with `xhtml:link` alternates.
 - RSS feeds valid for both locales; `robots.txt` points at `sitemap-index.xml`.
 - CV PDFs served with HTTP 200 (EN 204 KB, ES 206 KB), linked per locale, no phone number.

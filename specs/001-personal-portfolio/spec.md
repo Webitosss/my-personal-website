@@ -52,7 +52,7 @@ integration point ships in v1.
 ### US-3 — Spanish parity (P1)
 
 - [ ] Every page exists under `/es/` with translated navigation, metadata and body copy.
-- [ ] The language switch keeps the visitor on the equivalent page, not the home page.
+- [ ] The language switch keeps the visitor on the equivalent page and at the same scroll position, not at the home page or the top.
 - [ ] `<html lang>` is correct on both trees and `hreflang` pairs them.
 
 ### US-4 — Owner maintenance (P1)
@@ -73,7 +73,7 @@ integration point ships in v1.
 |---|---|
 | FR-001 | Home renders Hero → Work → About → Experience → Writing → Contact in that order |
 | FR-002 | Header shows wordmark, nav (Work, Writing, Uses, Contact), language switch, GitHub link |
-| FR-003 | Language switch maps `/x` ⇄ `/es/x`, preserving the page, and sets `aria-current` |
+| FR-003 | Language switch maps `/x` ⇄ `/es/x`, preserving the page, the section hash and the scroll position, and sets `aria-current` |
 | FR-004 | Work items show image (when available), year, title, summary, stack, and a single external CTA |
 | FR-005 | All external links use `target="_blank"` + `rel="noopener noreferrer"` |
 | FR-006 | Each locale links its own CV PDF (EN → `CV_EN.pdf`, ES → `CV_ES.pdf`) and the label states the language |

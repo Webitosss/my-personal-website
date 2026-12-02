@@ -38,6 +38,8 @@ inline enhancement; mobile navigation uses `<details>` so it works with JS disab
 - `trailingSlash: 'always'` so canonical URLs are stable (`/writing/note/`, not `/writing/note`).
 - Each page is an explicit wrapper that passes `lang`, `path` and `altPath` to
   `BaseLayout`; no dynamic locale segment, no redirects, no client-side locale detection.
+- A ~1 KB inline script preserves scroll position and section hash across the
+  language switch; it is a progressive enhancement, not required for navigation.
 - Dictionaries are typed: `type Dict = typeof en`, and `es` is declared `satisfies Dict`.
   A missing key is a TypeScript error and therefore a failed build (Article III).
 

@@ -65,5 +65,8 @@ ships no redirect rules except the platform's 404 fallback to `/404.html`.
 
 - `<html lang>` is `en` or `es`, never mixed.
 - The language switch is two links with `aria-current="page"` on the active one.
+- Switching language preserves the equivalent path, any `#section` hash and the
+  scroll offset. Implemented as a progressive enhancement: without JavaScript the
+  link still switches page and falls back to the top.
 - Icon-only controls carry `aria-label`; decorative icons are `aria-hidden`.
 - Focus order follows DOM order; the skip link targets `#main`.

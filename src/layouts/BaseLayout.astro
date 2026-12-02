@@ -109,5 +109,65 @@ const person = {
       <slot />
     </main>
     <Footer lang={lang} />
+
+    <script is:inline>
+      // Language switch should not send the visitor back to the top.
+      // The click handler stores the scroll offset for the equivalent page; the
+      // next page restores it before paint. Section hashes keep working natively.
+      (() => {
+        const KEY = 'lang-scroll';
+        const strip = (path) => path.replace(/^\/es(?=\/|$)/, '') || '/';
+
+        const restore = () => {
+          const raw = sessionStorage.getItem(KEY);
+          if (!raw) return;
+          sessionStorage.removeItem(KEY);
+
+          let saved;
+          try {
+            saved = JSON.parse(raw);
+          } catch {
+            return;
+          }
+
+          if (!saved || saved.to !== location.pathname) return;
+          if (strip(saved.from) !== strip(saved.to)) return;
+          if (location.hash) return;
+
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const y = Math.max(0, Math.min(Number(saved.y) || 0, max));
+          const root = document.documentElement;
+          const previous = root.style.scrollBehavior;
+          root.style.scrollBehavior = 'auto';
+          window.scrollTo(0, y);
+          root.style.scrollBehavior = previous;
+        };
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', restore, { once: true });
+        } else {
+          restore();
+        }
+
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest('a[data-lang-link]');
+          if (!link || event.defaultPrevented) return;
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+            return;
+          }
+
+          try {
+            sessionStorage.setItem(
+              KEY,
+              JSON.stringify({ from: location.pathname, to: link.pathname, y: window.scrollY }),
+            );
+          } catch {
+            return;
+          }
+
+          if (location.hash) link.hash = location.hash;
+        });
+      })();
+    </script>
   </body>
 </html>
